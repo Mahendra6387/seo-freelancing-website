@@ -273,7 +273,7 @@ button, input, textarea, select {
 
 
 .profile-avatar {
-    width: 350px;
+    width: 300px;
     height: 250px;
     object-fit: contain;
     object-position: center;
