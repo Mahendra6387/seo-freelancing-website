@@ -272,16 +272,18 @@ button, input, textarea, select {
 }
 
 
+
 .profile-avatar {
-    width: 300px;
+    width: 100%;
+    max-width: 300px;
     height: 250px;
-    object-fit: contain;
+    object-fit: cover;
     object-position: center;
     display: block;
     margin: 20px auto;
+    padding: 0;
     border-radius: 22px;
-    background: #f5f5f5;
-    padding: 5px;
+    background: transparent;
     box-sizing: border-box;
 }
 
