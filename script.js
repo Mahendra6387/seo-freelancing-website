@@ -1,4 +1,18 @@
-document.getElementById('y').textContent=new Date().getFullYear();
-const nl=document.getElementById('nl');
-document.getElementById('menuBtn').addEventListener('click',()=>nl.classList.toggle('open'));
-nl.addEventListener('click',()=>nl.classList.remove('open'));
+// Automatically update copyright year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Mobile navigation menu
+const nav = document.getElementById('nav');
+const menuBtn = document.getElementById('menuBtn');
+
+// Open and close menu
+menuBtn.addEventListener('click', () => {
+    nav.classList.toggle('open');
+});
+
+// Close menu when any navigation link is clicked
+nav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+        nav.classList.remove('open');
+    });
+});
