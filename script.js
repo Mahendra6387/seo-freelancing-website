@@ -1,3 +1,4 @@
+
 // Automatically update copyright year
 document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -16,3 +17,58 @@ nav.querySelectorAll('a').forEach(link => {
         nav.classList.remove('open');
     });
 });
+
+// Contact Form Backend Integration
+const contactForm = document.getElementById('contactForm');
+const formStatus = document.getElementById('formStatus');
+
+// Replace this URL with your Render backend URL after deployment
+const API_URL = 'YOUR_RENDER_BACKEND_URL/api/contact';
+
+if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const submitButton = contactForm.querySelector('button[type="submit"]');
+        const originalText = submitButton.textContent;
+
+        const formData = {
+            name: document.getElementById('name').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            website: document.getElementById('website').value.trim(),
+            service: document.getElementById('service').value,
+            message: document.getElementById('message').value.trim(),
+            company_website: contactForm.querySelector('[name="company_website"]').value
+        };
+
+        try {
+            submitButton.disabled = true;
+            submitButton.textContent = 'Sending...';
+            formStatus.textContent = 'Sending your message...';
+
+            const response = await fetch(API_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || 'Message could not be sent.');
+            }
+
+            formStatus.textContent = 'Thank you! Your message has been sent successfully.';
+            contactForm.reset();
+
+        } catch (error) {
+            console.error('Contact Form Error:', error);
+            formStatus.textContent = 'Unable to send your message. Please try again later.';
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = originalText;
+        }
+    });
+}
