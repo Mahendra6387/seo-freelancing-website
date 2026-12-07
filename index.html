@@ -733,52 +733,6 @@ WhatsApp ↗
 <script src="js/script.js"></script>
 
 <script>
-const form = document.getElementById("contactForm");
-const status = document.getElementById("formStatus");
-
-form.addEventListener("submit", async function(e) {
-    e.preventDefault();
-
-    const button = form.querySelector('button[type="submit"]');
-    const originalText = button.textContent;
-
-    const data = Object.fromEntries(new FormData(form).entries());
-
-    if (data.company_website) return;
-
-    button.disabled = true;
-    button.textContent = "Sending...";
-
-    try {
-        const response = await fetch("/api/contact", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(data)
-        });
-
-        const result = await response.json();
-
-        if (!response.ok) {
-            throw new Error(result.message || "Message could not be sent.");
-        }
-
-        status.textContent = result.message || "Message sent successfully!";
-        status.style.color = "green";
-        form.reset();
-
-    } catch(error) {
-        status.textContent = error.message || "Unable to send message. Please use WhatsApp.";
-        status.style.color = "red";
-
-    } finally {
-        button.disabled = false;
-        button.textContent = originalText;
-    }
-});
-
-document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 </body>
