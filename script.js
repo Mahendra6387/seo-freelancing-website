@@ -72,3 +72,53 @@ if (contactForm) {
         }
     });
 }
+
+// Contact Form Submission
+const contactForm = document.getElementById("contactForm");
+
+if (contactForm) {
+    contactForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const status = document.getElementById("formStatus");
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+
+        const originalText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+
+        const formData = Object.fromEntries(new FormData(contactForm));
+
+        try {
+            const response = await fetch(
+                "https://seo-portfolio-backend.onrender.com/api/contact",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(formData)
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || "Message could not be sent.");
+            }
+
+            status.textContent = "Message sent successfully!";
+            status.style.color = "green";
+            contactForm.reset();
+
+        } catch (error) {
+            status.textContent = error.message || "Something went wrong. Please try again.";
+            status.style.color = "red";
+
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+        }
+    });
+}
+
